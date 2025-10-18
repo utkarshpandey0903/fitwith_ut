@@ -1,0 +1,40 @@
+
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard - Fitwith_UT</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <div class="p-6 max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-red-600 mb-4">Welcome to Fitwith_UT, User!</h1>
+    <p class="mb-6">This is your dashboard. Here you can manage your workouts, track progress, and more.</p>
+
+    <div class="bg-white p-6 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Workout Session Booking</h2>
+      <form action="/book_session" method="POST">
+        <label class="block mb-2">Preferred Trainer</label>
+        <input type="text" name="trainer" placeholder="Trainer Name" class="w-full p-2 mb-4 border rounded" required>
+        
+        <label class="block mb-2">Select Date</label>
+        <input type="date" name="date" class="w-full p-2 mb-4 border rounded" required>
+
+        <label class="block mb-2">Time Slot</label>
+        <select name="time" class="w-full p-2 mb-4 border rounded" required>
+          <option value="6am">6:00 AM</option>
+          <option value="7am">7:00 AM</option>
+          <option value="8am">8:00 AM</option>
+          <option value="5pm">5:00 PM</option>
+          <option value="6pm">6:00 PM</option>
+        </select>
+
+        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">Book Session</button>
+      </form>
+    </div>
+
+    <a href="/logout" class="text-red-600 mt-6 inline-block">Logout</a>
+  </div>
+</body>
+</html>

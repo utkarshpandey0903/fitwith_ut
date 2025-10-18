@@ -1,0 +1,50 @@
+
+<!-- trainer_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trainer Dashboard - Fitwith_UT</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <div class="p-6 max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-red-600 mb-4">Welcome Trainer!</h1>
+    <p class="mb-6">This is your dashboard. Here you can manage clients, schedule sessions, and update your profile.</p>
+
+    <div class="bg-white p-6 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Upcoming Bookings</h2>
+      <!-- Placeholder for booking data -->
+      <p>No upcoming sessions yet.</p>
+    </div>
+
+    <a href="/logout" class="text-red-600 mt-6 inline-block">Logout</a>
+  </div>
+  <div class="bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-semibold mb-4">Upcoming Bookings</h2>
+  {% if bookings %}
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr>
+        <th class="border-b px-4 py-2">Client</th>
+        <th class="border-b px-4 py-2">Date</th>
+        <th class="border-b px-4 py-2">Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td class="border-b px-4 py-2">{{ booking[1] }}</td>
+        <td class="border-b px-4 py-2">{{ booking[2] }}</td>
+        <td class="border-b px-4 py-2">{{ booking[3] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No upcoming sessions yet.</p>
+  {% endif %}
+</div>
+
+</body>
+</html>
